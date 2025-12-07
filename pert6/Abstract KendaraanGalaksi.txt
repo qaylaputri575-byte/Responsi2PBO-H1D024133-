@@ -1,55 +1,48 @@
 public abstract class KendaraanGalaksi {
 
     // ==========================================================
-    // ATRIBUT/STATE (semua private)
+    // ATRIBUT/STATE
     // ==========================================================
-
-    // TODO:
-    // - String namaKendaraan
-    // - int levelEnergi         (0–100)
-    // - int kapasitasPenumpang
-
+    private String namaKendaraan;
+    private int levelEnergi;
+    private int kapasitasPenumpang;
 
     // ==========================================================
     // CONSTRUCTOR
     // ==========================================================
-
-    // TODO:
-    // Constructor menerima:
-    //   - namaKendaraan
-    //   - kapasitasPenumpang
-    // levelEnergi default = 100.
-
+    public KendaraanGalaksi(String namaKendaraan, int kapasitasPenumpang) {
+        this.namaKendaraan = namaKendaraan;
+        this.kapasitasPenumpang = kapasitasPenumpang;
+        this.levelEnergi = 100;
+    }
 
     // ==========================================================
     // GETTER
     // ==========================================================
-
-    // TODO: Getter namaKendaraan
-    // TODO: Getter levelEnergi
-    // TODO: Getter kapasitasPenumpang
-
+    public String getNamaKendaraan() { return namaKendaraan; }
+    public int getLevelEnergi() { return levelEnergi; }
+    public int getKapasitasPenumpang() { return kapasitasPenumpang; }
 
     // ==========================================================
     // METHOD BIASA
     // ==========================================================
-
-    // TODO:
-    // Method final tampilStatus()
-    // Format:
-    // "[namaKendaraan] | Energi: [levelEnergi]% | Kapasitas: [kapasitasPenumpang] awak"
-
+    public final void tampilStatus() {
+        System.out.println(
+            namaKendaraan + " | Energi: " + levelEnergi + "% | Kapasitas: " + kapasitasPenumpang + " awak"
+        );
+    }
 
     // ==========================================================
-    // ABSTRACT METHOD (WAJIB DIIMPLEMENTASI SUBCLASS)
+    // ABSTRACT METHOD
     // ==========================================================
+    public abstract void aktifkanMesin();
+    public abstract void jelajah(int jarak);
+    public abstract void isiEnergi(int jumlah);
 
-    // TODO:
-    // abstract void aktifkanMesin();
-
-    // TODO:
-    // abstract void jelajah(int jarak);
-
-    // TODO:
-    // abstract void isiEnergi(int jumlah);
+    // Setter energi (untuk internal subclass)
+    protected void setEnergi(int energiBaru) {
+        if (energiBaru > 100) energiBaru = 100;
+        if (energiBaru < 0) energiBaru = 0;
+        this.levelEnergi = energiBaru;
+    }
 }

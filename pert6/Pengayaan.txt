@@ -6,3 +6,71 @@ Setelah menyelesaikan kode, jawab pertanyaan berikut:
 3. Mengapa subclass wajib mengimplementasikan semua abstract method dari parent class?
 4. Mengapa abstract method tidak boleh memiliki isi implementasi di dalam abstract class?
 5. Bagaimana abstract class dapat mendukung konsep polimorfisme, dan mengapa objek yang direferensikan melalui tipe abstract class tetap dapat menjalankan perilaku berbeda pada masing-masing subclass?
+
+JAWABAN
+1. Apa itu abstract class dan kenapa kita membutuhkan abstract class?
+
+Abstract class adalah class yang tidak bisa dibuat objeknya secara langsung dan berfungsi sebagai kerangka dasar (blueprint) bagi subclass-nya. Abstract class dapat memiliki:
+
+Atribut dan method biasa (dengan isi)
+
+Abstract method (tanpa isi, hanya deklarasi)
+
+Kita membutuhkan abstract class karena:
+
+Beberapa class perlu memiliki struktur dasar yang sama, tetapi perilakunya berbeda-beda.
+
+Abstract class memungkinkan programmer memaksa pola dasar tertentu, misalnya semua kendaraan harus bisa aktifkanMesin, jelajah, dan isiEnergi.
+
+Menghindari duplikasi kode — hal umum dibuat sekali di abstract class, hal khusus ditaruh di subclass.
+
+2. Perbedaan utama abstract class dan class biasa dalam OOP
+Abstract Class	Class Biasa
+Tidak bisa dibuat objeknya	Bisa dibuat objeknya
+Boleh punya abstract method (tanpa isi)	Tidak boleh punya abstract method
+Dipakai sebagai blueprint untuk subclass	Dipakai sebagai class normal
+Digunakan ketika ada perilaku dasar yang harus diikuti subclass	Tidak memaksa adanya pola tertentu untuk turunannya
+3. Mengapa subclass wajib mengimplementasikan semua abstract method dari parent class?
+
+Karena:
+
+Abstract method hanyalah kontrak → method tersebut harus ada, tetapi bagaimana cara kerjanya diserahkan ke subclass.
+
+Setiap subclass mempunyai cara berbeda untuk menjalankan method tersebut.
+Contoh: PesawatTempur dan KapalEksplorasi sama-sama punya aktifkanMesin(), tetapi cara kerja dan aturan energinya beda.
+
+Jika subclass tidak mengimplementasikan abstract method, maka subclass tersebut juga dianggap abstract dan tidak dapat dibuat objek.
+
+4. Mengapa abstract method tidak boleh memiliki isi implementasi di dalam abstract class?
+
+Karena:
+
+Tujuan abstract method adalah memberi deklarasi saja, tanpa logika.
+
+Jika punya isi, maka tidak akan fleksibel → semua subclass harus mengikuti logika yang sama.
+
+Abstract class memberikan template, dan subclass memberikan perilaku konkretnya.
+
+Jadi abstract method = perintah:
+"Method ini wajib ada, tapi caranya kamu tentukan sendiri."
+
+5. Bagaimana abstract class mendukung konsep polimorfisme, dan kenapa objek yang direferensikan melalui tipe abstract class tetap dapat menjalankan perilaku berbeda pada masing-masing subclass?
+
+Abstract class mendukung polimorfisme lewat dynamic dispatch.
+
+Contoh:
+
+KendaraanGalaksi k = new PesawatTempur(...);
+k.aktifkanMesin();  // akan memanggil versi PesawatTempur
+
+
+Meskipun variabelnya bertipe KendaraanGalaksi, yang dipanggil adalah method override sesuai subclass yang sebenarnya.
+
+Ini terjadi karena:
+
+Java menentukan method mana yang digunakan saat runtime, berdasarkan objek asli ("PesawatTempur", bukan “KendaraanGalaksi").
+
+Sehingga satu referensi abstract class bisa menunjuk banyak jenis objek → perilaku berbeda tergantung objeknya.
+
+Inilah esensi polimorfisme:
+“Satu tipe, banyak bentuk perilaku.”

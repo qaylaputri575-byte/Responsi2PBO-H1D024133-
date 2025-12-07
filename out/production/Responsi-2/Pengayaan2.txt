@@ -1,0 +1,44 @@
+Pertanyaan Refleksi
+Setelah menyelesaikan kode, jawab pertanyaan berikut:
+
+Apa yang dimaksud dengan constructor overloading dalam pemrograman berorientasi objek?
+Bagaimana cara Java membedakan constructor yang memiliki nama sama namun parameter berbeda?
+Apa perbedaan antara mengakses variabel secara langsung (misalnya: objek.variabel = nilai) dengan menggunakan method setter?
+Jelaskan konsep encapsulation dan bagaimana method dapat membantu melindungi data dalam sebuah class!
+Mengapa constructor tidak memiliki return type, bahkan tidak menggunakan kata kunci void?
+
+Jawaban
+
+1. Constructor overloading adalah teknik membuat lebih dari satu constructor dalam satu class, tetapi dengan parameter yang berbeda-beda.
+   Tujuannya agar objek dapat dibuat dengan berbagai versi input, misalnya hanya kode & nama, atau kode–nama–harga, atau data lengkap.
+2. Java membedakannya berdasarkan signature constructor, yaitu:
+   Jumlah parameter
+   Tipe data parameter
+   Urutan parameter
+   Selama signature-nya beda, Java tahu harus memanggil constructor yang mana.
+3. Mengakses langsung:
+   Data bisa diubah tanpa aturan
+   Rentan error
+   Tidak ada validasi
+   Tidak aman untuk OOP
+   Menggunakan setter:
+   Bisa menambahkan validasi
+   Bisa membatasi nilai tertentu
+   Melindungi data dari perubahan sembarangan
+   Lebih sesuai prinsip OOP (encapsulation)
+   Contoh:
+   Setter bisa memblok harga negatif, sementara akses langsung tidak.
+4. Encapsulation adalah konsep membungkus data dan method dalam satu class, lalu membatasi akses langsung ke data dengan menggunakan private.
+   Data hanya bisa diubah melalui method (getter / setter), sehingga:
+   Data lebih aman
+   Perubahan dapat dikontrol
+   Validasi bisa diberikan
+   Class tidak mudah rusak karena input yang salah
+   Contoh: harga hanya boleh diubah lewat ubahHarga() supaya tidak bisa bernilai minus.
+5. Karena tugas constructor adalah:
+   Menginisialisasi objek
+   Mengembalikan objek baru secara otomatis
+   Java sudah tahu bahwa constructor akan menghasilkan objek dari class tersebut, sehingga:
+   Tidak perlu menuliskan return
+   Tidak perlu void atau tipe pengembalian lainnya
+   Jika diberi return type, maka itu bukan constructor lagi, tetapi method biasa

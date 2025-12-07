@@ -1,14 +1,16 @@
 public class UjiCustomer {
     public static void main(String[] args) {
 
-        // TODO: Buat object Customer
+        Customer c = new Customer("Budi Santoso", "CST-001", 500000);
+        Member m = new Member("Siti Aminah", "MBR-110", 1250000, 240, "Gold");
 
-        // TODO: Buat object Member
+        System.out.println("=== DATA CUSTOMER BELANJAKU ===");
 
-        // TODO: Tampilkan judul data pelanggan
+        System.out.println("Status: Customer Biasa");
+        c.tampilkanInfo();
 
-        // TODO: Tampilkan info untuk Customer biasa
-
-        // TODO: Tampilkan info untuk pelanggan Member
+        System.out.println();
+        System.out.println("Status: Member");
+        m.tampilkanInfo();
     }
 }

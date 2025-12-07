@@ -8,3 +8,19 @@ Setelah menyelesaikan kode, jawab pertanyaan berikut:
 5. Mengapa kita perlu menggunakan Inheritance? Apa keuntungan utamanya dibandingkan membuat dua class yang terpisah sama sekali (misal class Karyawan dan class Manajer dibuat terpisah tanpa hubungan)?
 
 Jawaban:
+1.Fungsi keyword extends:
+Untuk membuat sebuah class mewarisi class lain. Subclass otomatis mendapatkan variabel dan method dari superclass.
+
+2.Perbedaan Overloading dan Overriding:
+Overloading: method namanya sama, tapi parameternya beda.
+Overriding: method namanya sama dan parameternya sama, tapi isinya diganti di subclass.
+
+3.Kegunaan super di constructor subclass:
+Untuk memanggil constructor dari superclass agar variabel yang diwariskan bisa diisi dengan benar.
+
+4.Jika variabel di Karyawan dibuat private:
+Subclass (Manajer) tidak bisa mengaksesnya.
+Solusi: ubah ke protected, atau tetap private tapi beri getter/setter.
+
+5. Mengapa memakai inheritance:
+Karena menghindari penulisan kode berulang, lebih rapi, mudah dirawat, dan menunjukkan hubungan “Manajer adalah Karyawan”.

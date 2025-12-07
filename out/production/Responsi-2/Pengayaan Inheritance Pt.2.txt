@@ -1,0 +1,57 @@
+[PERTANYAAN PENGAYAAN]
+
+1. Mengapa constructor di class Member wajib memanggil constructor Customer menggunakan super(...)?
+
+2. Apa tujuan memanggil super.tampilkanInfo() saat melakukan overriding method di subclass?
+
+3. Berikan contoh kondisi di mana pemanggilan super.method() sangat penting dalam pewarisan.
+
+4. Bagaimana keyword super membantu membedakan atribut yang memiliki nama sama antara parent dan child?
+
+5. Mengapa pendekatan inheritance lebih efisien dibanding menyalin ulang seluruh atribut dan method ke dalam class Member?
+
+JAWABAN
+
+1. Mengapa constructor di class Member wajib memanggil constructor Customer menggunakan super(...)?
+
+Karena Member mewarisi atribut dari Customer, jadi constructor Customer harus dijalankan dulu untuk mengisi data dasar seperti nama, ID, dan total belanja. Tanpa super(...), atribut parent tidak akan ter-inisialisasi dengan benar.
+
+2. Apa tujuan memanggil super.tampilkanInfo() saat overriding method di subclass?
+
+Agar bagian informasi dasar dari Customer tetap ditampilkan. Subclass cukup menambahkan bagian informasinya sendiri tanpa menulis ulang kode dari parent.
+
+3. Contoh kondisi di mana super.method() sangat penting dalam pewarisan
+
+Misalnya parent punya perhitungan dasar:
+
+class Hewan {
+    void suara() {
+        System.out.println("Hewan bersuara...");
+    }
+}
+class Kucing extends Hewan {
+    @Override
+    void suara() {
+        super.suara(); // tetap jalankan logika dasar
+        System.out.println("Meong!");
+    }
+}
+
+
+super.suara() penting kalau parent punya logika yang tetap harus dipakai sebelum logika anak dijalankan.
+
+4. Bagaimana keyword super membantu membedakan atribut yang memiliki nama sama antara parent dan child?
+
+Jika parent dan child punya atribut dengan nama sama, super.namaAtribut digunakan untuk mengakses punya parent, sementara this.namaAtribut atau langsung nama variabel mengakses milik child.
+
+5. Mengapa inheritance lebih efisien dibanding menyalin ulang seluruh atribut dan method ke class Member?
+
+Karena:
+
+Menghindari duplikasi kode
+
+Lebih mudah maintenance (kalau ada perubahan cukup di parent)
+
+Struktur program lebih rapi dan terorganisasi
+
+Subclass otomatis mendapat fitur parent tanpa perlu menulis ulang

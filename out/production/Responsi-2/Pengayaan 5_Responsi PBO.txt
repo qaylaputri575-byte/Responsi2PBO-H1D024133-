@@ -1,0 +1,51 @@
+﻿SOAL PENGAYAAN (Refleksi Polimorfisme)
+Jawablah pertanyaan berikut:
+1. Apa yang dimaksud dengan polimorfisme dalam OOP? Jelaskan bagaimana metode override bekerja.
+2. Mengapa array bertipe DefaultMesin dapat menyimpan objek MesinMotor dan MesinTraktor?
+3. Apa perbedaan override dan overload?
+4. Apa keuntungan menggunakan polimorfisme dalam sistem inventaris seperti contoh di atas?
+5. Bagaimana cara kerja dynamic dispatch pada Java saat memanggil method override?
+
+JAWABAN
+1. Apa yang dimaksud dengan polimorfisme dalam OOP? Jelaskan bagaimana metode override bekerja.
+
+Polimorfisme adalah kemampuan satu referensi untuk merujuk banyak bentuk objek berbeda.
+Method overriding bekerja ketika subclass membuat ulang method milik parent dengan isi yang berbeda. Saat objek dipanggil melalui referensi parent, Java tetap menjalankan versi metode milik subclass.
+
+2. Mengapa array bertipe DefaultMesin dapat menyimpan objek MesinMotor dan MesinTraktor?
+
+Karena MesinMotor dan MesinTraktor adalah subclass dari DefaultMesin.
+Dalam inheritance, objek anak bisa diperlakukan sebagai objek parent, sehingga array bertipe parent dapat menampung semua objek turunannya.
+
+3. Apa perbedaan override dan overload?
+
+Override
+
+Terjadi pada parent–child.
+
+Nama method sama, parameter sama, isi berbeda.
+
+Dipakai untuk mengubah perilaku method parent.
+
+Overload
+
+Terjadi dalam satu class.
+
+Nama method sama, parameter berbeda.
+
+Dipakai untuk fleksibilitas pemanggilan method.
+
+4. Apa keuntungan menggunakan polimorfisme dalam sistem inventaris seperti contoh di atas?
+
+Kode lebih rapi dan mudah dikembangkan.
+
+Semua mesin bisa diproses dalam satu array/loop walaupun tipenya berbeda.
+
+Menambah jenis mesin baru tidak perlu mengubah struktur utama program.
+
+Program otomatis menjalankan perilaku sesuai tipe mesin masing-masing (motor, traktor, listrik, dll).
+
+5. Bagaimana cara kerja dynamic dispatch pada Java saat memanggil method override?
+
+Saat method dipanggil melalui referensi parent, Java akan memeriksa tipe objek sebenarnya, bukan tipe variabelnya.
+Karena itu, yang dijalankan adalah method milik subclass (hasil override), meskipun variabelnya bertipe parent.
